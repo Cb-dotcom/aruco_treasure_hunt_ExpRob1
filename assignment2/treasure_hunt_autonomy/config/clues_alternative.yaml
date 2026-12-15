@@ -1,0 +1,14 @@
+oracle:
+  ros__parameters:
+    marker_ids: [1, 2, 3, 4]
+    locations: ["A", "B", "C", "D"]
+    descriptions:
+      - "There is another clue in C."
+      - "Here is the treasure! You need the key."
+      - "The key is in D, and the treasure is in B."
+      - "Here is the key!"
+    clue_locations: ["C", "", "", ""]
+    key_locations: ["", "", "D", ""]
+    treasure_locations: ["", "", "B", ""]
+    key_here: [false, false, false, true]
+    treasure_here: [false, true, false, false]
