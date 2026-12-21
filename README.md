@@ -195,12 +195,12 @@ Full hunt, markers 1 → 4, in simulation and on the real ROSbot. Click a previe
 
 ## Contributors
 
-| Name | GitHub | 
-|---|---|
-| Charbel El Beaini | [@Cb-dotcom](https://github.com/Cb-dotcom) | 
-| Endri Gjinaj | [@egjinaj](https://github.com/egjinaj) |
-| Joel Topuli | [@IloPinci](https://github.com/IloPinci) | 
-| Reynald Awad | [@reyaouad](https://github.com/reyaouad) |
+| Name              | GitHub                                       |
+|-------------------|----------------------------------------------|
+| Charbel El Beaini | [@Cb-dotcom](https://github.com/Cb-dotcom)   |
+| Endri Gjinaj      | [@egjinaj](https://github.com/egjinaj)       |
+| Joel Topuli       | [@IloPinci](https://github.com/IloPinci)     |
+| Reynald Awad      | [@reyaouad](https://github.com/reyaouad)     |
 
 
 <a href="https://github.com/Cb-dotcom/aruco_treasure_hunt_ExpRob1/graphs/contributors">
