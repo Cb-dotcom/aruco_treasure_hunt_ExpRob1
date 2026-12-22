@@ -48,7 +48,5 @@ ament_target_dependencies(mission_controller
 target_link_libraries(mission_controller ${YAML_CPP_LIBRARIES})
 
 install(TARGETS action_executors mission_controller DESTINATION lib/${PROJECT_NAME})
-install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
-install(PROGRAMS scripts/run_mission_when_ready.py DESTINATION lib/${PROJECT_NAME})
 
 ament_package()

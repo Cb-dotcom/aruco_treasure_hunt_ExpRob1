@@ -1,0 +1,57 @@
+# Parameters of our nodes in the Gazebo simulation (erl1 treasure world).
+# locations_file is set by the launch file: the coordinates stay in the course's locations.yaml.
+/**:
+  ros__parameters:
+    use_sim_time: true
+
+mission_controller:
+  ros__parameters:
+    robot: rosbot
+    start_location: start
+    first_target: a                     # the only clue known at the beginning
+
+aruco_detector:                         # from assignment 1
+  ros__parameters:
+    image_topic: /camera/image
+    image_transport: raw
+    detections_topic: /aruco/detections
+    debug_image_topic: /aruco/debug_image
+    dictionary: DICT_ARUCO_ORIGINAL
+
+move_to:
+  ros__parameters:
+    rate: 2.0                           # how often do_work() runs [Hz]
+    nav_action: /navigate_to_pose
+    map_frame: map
+    nav_timeout_sec: 120.0              # wait this long for Nav2 to be up
+
+search_marker:
+  ros__parameters:
+    rate: 10.0
+    cmd_vel_topic: /cmd_vel
+    detections_topic: /aruco/detections
+    detected_marker_topic: /detected_marker
+    angular_velocity: 0.4               # [rad/s], + = left
+    timeout_sec: 40.0                   # a bit more than two turns
+    marker_ids: {a: 1, b: 2, c: 3, d: 4}  # marker expected at each location
+
+read_clue:
+  ros__parameters:
+    rate: 5.0
+    oracle_service: /get_clue
+    detected_marker_topic: /detected_marker
+    timeout_sec: 10.0
+
+pick_key:
+  ros__parameters:
+    rate: 5.0
+    oracle_service: /get_clue
+    detected_marker_topic: /detected_marker
+    timeout_sec: 10.0
+
+claim_treasure:
+  ros__parameters:
+    rate: 5.0
+    oracle_service: /get_clue
+    detected_marker_topic: /detected_marker
+    timeout_sec: 10.0
