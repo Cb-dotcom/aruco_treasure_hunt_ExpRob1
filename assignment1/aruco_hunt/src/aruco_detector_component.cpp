@@ -1,6 +1,7 @@
 #include "aruco_hunt/aruco_detector_component.hpp"
 
 #include <algorithm>
+#include <cstdint>
 #include <map>
 #include <optional>
 #include <stdexcept>
@@ -93,6 +94,7 @@ ArucoDetectorComponent::ArucoDetectorComponent(const rclcpp::NodeOptions & optio
     declare_parameter<std::string>("debug_image_topic", "/aruco/debug_image");
   dictionary_id_ =
     dictionary_from_name(declare_parameter<std::string>("dictionary", "DICT_ARUCO_ORIGINAL"));
+  known_ids_ = declare_parameter<std::vector<std::int64_t>>("known_ids", std::vector<std::int64_t>{});
 
   detections_pub_ = create_publisher<MarkerDetectionArray>(detections_topic, 10);
   marker_image_pub_ = image_transport::create_publisher(this, marker_image_topic);
@@ -130,6 +132,12 @@ void ArucoDetectorComponent::image_callback(const sensor_msgs::msg::Image::Const
   detections.image_width = msg->width;
   detections.image_height = msg->height;
   for (std::size_t i = 0; i < ids.size(); ++i) {
+    // DICT_ARUCO_ORIGINAL sometimes sees id 0 in plain patches: skip ids that are not in the hunt.
+    if (!known_ids_.empty() &&
+      std::find(known_ids_.begin(), known_ids_.end(), ids[i]) == known_ids_.end())
+    {
+      continue;
+    }
     const cv::Point2f center = (corners[i][0] + corners[i][1] + corners[i][2] + corners[i][3]) / 4.0;
     MarkerDetection marker;
     marker.id = ids[i];

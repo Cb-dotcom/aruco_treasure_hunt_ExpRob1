@@ -2,7 +2,9 @@
 #define ARUCO_HUNT__ARUCO_DETECTOR_COMPONENT_HPP_
 
 #include <memory>
+#include <cstdint>
 #include <mutex>
+#include <vector>
 
 #include <opencv2/core.hpp>
 
@@ -33,6 +35,7 @@ private:
     std::shared_ptr<CaptureMarker::Response> response);
 
   int dictionary_id_;
+  std::vector<std::int64_t> known_ids_;  // empty: all ids
 
   image_transport::Subscriber image_sub_;
   image_transport::Publisher marker_image_pub_;   // reached marker only
