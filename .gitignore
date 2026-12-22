@@ -15,7 +15,7 @@ CLAUDE.md
 CLAUDE.local.md
 .claude/
 
-# Videos: only the compressed ones in media/
+# Videos: only the compressed ones in assignment*/media/
 *.mp4
 *.webm
-!media/*.mp4
+!assignment*/media/*.mp4
