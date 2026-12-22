@@ -37,11 +37,15 @@ ament_target_dependencies(action_executors
 )
 target_link_libraries(action_executors ${YAML_CPP_LIBRARIES})
 
-add_executable(mission_controller src/mission_controller.cpp)
+add_executable(mission_controller
+  src/locations.cpp
+  src/mission_controller.cpp
+)
 ament_target_dependencies(mission_controller
   plansys2_domain_expert plansys2_executor plansys2_msgs plansys2_planner plansys2_problem_expert
   rclcpp
 )
+target_link_libraries(mission_controller ${YAML_CPP_LIBRARIES})
 
 install(TARGETS action_executors mission_controller DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY launch config DESTINATION share/${PROJECT_NAME})
