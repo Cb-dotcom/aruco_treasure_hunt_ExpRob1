@@ -10,7 +10,11 @@
 #include "lifecycle_msgs/msg/transition.hpp"
 #include "geometry_msgs/msg/twist.hpp"
 #include "sensor_msgs/msg/image.hpp"
-#include "cv_bridge/cv_bridge.h"
+#if __has_include(<cv_bridge/cv_bridge.hpp>)
+#include "cv_bridge/cv_bridge.hpp"  // Jazzy
+#else
+#include "cv_bridge/cv_bridge.h"  // Humble
+#endif
 #include "opencv2/aruco.hpp"
 #include "opencv2/imgproc.hpp"
 #include "plansys2_executor/ActionExecutorClient.hpp"
