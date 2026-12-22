@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Generate a Nav2 occupancy grid from Gazebo SDF collision boxes."""
+"""Generate the Nav2 map (map/treasure_map.*) from the collision boxes of the Gazebo world.
+
+    ros2 run treasure_hunt_autonomy_bringup generate_map.py
+"""
 
 import math
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from ament_index_python.packages import get_package_share_directory
+
 PACKAGE_DIR = Path(__file__).resolve().parents[1]
-WORLD = PACKAGE_DIR.parent / "erl1/worlds/treasure_world.sdf"
-OUTPUT = PACKAGE_DIR / "config"
+WORLD = Path(get_package_share_directory("erl1")) / "worlds/treasure_world.sdf"
+OUTPUT = PACKAGE_DIR / "map"
 
 RESOLUTION = 0.05
 ORIGIN_X = -11.0
