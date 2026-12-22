@@ -38,11 +38,11 @@ cd ~/exprob_ws && colcon build --symlink-install && source install/setup.bash
 
 Terminal 1:
 ```bash
-ros2 launch treasure_hunt_bringup simulation.launch.py    # Gazebo, bridge, EKF, RViz
+ros2 launch aruco_hunt_bringup simulation.launch.py    # Gazebo, bridge, EKF, RViz
 ```
 Terminal 2:
 ```bash
-ros2 launch treasure_hunt_bringup treasure_hunt.launch.py # Let the hunt begin
+ros2 launch aruco_hunt_bringup treasure_hunt.launch.py # Let the hunt begin
 ```
 Terminal 3: 
 ```bash
@@ -61,7 +61,7 @@ DDS, otherwise the camera images don't arrive.
 sudo apt install ros-humble-rmw-cyclonedds-cpp   # Humble laptop only, once
 export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp     # Humble laptop only, in every terminal
 export ROS_DOMAIN_ID=12
-ros2 launch treasure_hunt_bringup treasure_hunt.launch.py robot:=rosbot
+ros2 launch aruco_hunt_bringup treasure_hunt.launch.py robot:=rosbot
 ```
 Topic names differ between robots: on robot 12 the camera is under `/rosbot_2/rosbot_2/camera/` and
 the odometry is `/rosbot_2/odometry/wheels`. Check with `ros2 topic list | grep rosbot` and set them
@@ -69,8 +69,8 @@ in `config/rosbot.yaml`. If topics are listed but no data arrives, run `sudo ufw
 
 ## Architecture
 
-Package layout: `treasure_hunt` (C++ components), `treasure_hunt_interfaces` (messages, service,
-actions), `treasure_hunt_bringup` (launch files and parameters).
+Package layout: `aruco_hunt` (C++ components), `aruco_hunt_interfaces` (messages, service,
+actions), `aruco_hunt_bringup` (launch files and parameters).
 
 | Node | Role | Interfaces |
 |---|---|---|

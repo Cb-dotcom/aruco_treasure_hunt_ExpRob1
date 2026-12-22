@@ -1,5 +1,5 @@
-#ifndef TREASURE_HUNT__HUNT_MANAGER_COMPONENT_HPP_
-#define TREASURE_HUNT__HUNT_MANAGER_COMPONENT_HPP_
+#ifndef ARUCO_HUNT__HUNT_MANAGER_COMPONENT_HPP_
+#define ARUCO_HUNT__HUNT_MANAGER_COMPONENT_HPP_
 
 #include <map>
 #include <string>
@@ -8,11 +8,11 @@
 #include "rclcpp/rclcpp.hpp"
 #include <std_msgs/msg/string.hpp>
 #include "rclcpp_action/rclcpp_action.hpp"
-#include "treasure_hunt_interfaces/action/reach_marker.hpp"
-#include "treasure_hunt_interfaces/action/rotate_by.hpp"
-#include "treasure_hunt_interfaces/srv/capture_marker.hpp"
+#include "aruco_hunt_interfaces/action/reach_marker.hpp"
+#include "aruco_hunt_interfaces/action/rotate_by.hpp"
+#include "aruco_hunt_interfaces/srv/capture_marker.hpp"
 
-namespace treasure_hunt
+namespace aruco_hunt
 {
 
 /// Mission: the treasure-hunt state machine. It never commands the robot directly; it sequences
@@ -20,9 +20,9 @@ namespace treasure_hunt
 class HuntManagerComponent : public rclcpp::Node
 {
 public:
-  using ReachMarker = treasure_hunt_interfaces::action::ReachMarker;
-  using RotateBy = treasure_hunt_interfaces::action::RotateBy;
-  using CaptureMarker = treasure_hunt_interfaces::srv::CaptureMarker;
+  using ReachMarker = aruco_hunt_interfaces::action::ReachMarker;
+  using RotateBy = aruco_hunt_interfaces::action::RotateBy;
+  using CaptureMarker = aruco_hunt_interfaces::srv::CaptureMarker;
   using ReachGoalHandle = rclcpp_action::ClientGoalHandle<ReachMarker>;
   using RotateGoalHandle = rclcpp_action::ClientGoalHandle<RotateBy>;
 
@@ -55,6 +55,6 @@ private:
   std::string odom_topic_;
 };
 
-}  // namespace treasure_hunt
+}  // namespace aruco_hunt
 
-#endif  // TREASURE_HUNT__HUNT_MANAGER_COMPONENT_HPP_
+#endif  // ARUCO_HUNT__HUNT_MANAGER_COMPONENT_HPP_

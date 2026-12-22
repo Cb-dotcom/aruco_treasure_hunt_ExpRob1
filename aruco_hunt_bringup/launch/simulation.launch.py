@@ -17,7 +17,7 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 def generate_launch_description():
     erl1 = get_package_share_directory('erl1')
-    bringup = get_package_share_directory('treasure_hunt_bringup')
+    bringup = get_package_share_directory('aruco_hunt_bringup')
     robot_description = ParameterValue(
         Command(['xacro ', os.path.join(erl1, 'urdf', 'my_robot.urdf')]), value_type=str)
 

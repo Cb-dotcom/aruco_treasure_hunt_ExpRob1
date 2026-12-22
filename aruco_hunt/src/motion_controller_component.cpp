@@ -1,4 +1,4 @@
-#include "treasure_hunt/motion_controller_component.hpp"
+#include "aruco_hunt/motion_controller_component.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -8,7 +8,7 @@
 
 #include "rclcpp_components/register_node_macro.hpp"
 
-namespace treasure_hunt
+namespace aruco_hunt
 {
 namespace
 {
@@ -30,12 +30,12 @@ double seconds_since(std::chrono::steady_clock::time_point time)
 
 // The new marker closest to the image centre, or nullptr. We "go ahead", so markers further than
 // max_offset_px from the centre are not ahead of the robot and are ignored.
-const treasure_hunt_interfaces::msg::MarkerDetection * pick_new_marker(
-  const treasure_hunt_interfaces::msg::MarkerDetectionArray & detections,
+const aruco_hunt_interfaces::msg::MarkerDetection * pick_new_marker(
+  const aruco_hunt_interfaces::msg::MarkerDetectionArray & detections,
   const std::vector<int32_t> & ignore_ids, double max_offset_px)
 {
   const double cx = detections.image_width / 2.0;
-  const treasure_hunt_interfaces::msg::MarkerDetection * best = nullptr;
+  const aruco_hunt_interfaces::msg::MarkerDetection * best = nullptr;
   for (const auto & marker : detections.markers) {
     if (std::find(ignore_ids.begin(), ignore_ids.end(), marker.id) != ignore_ids.end() ||
       std::abs(marker.center_u - cx) > max_offset_px)
@@ -49,8 +49,8 @@ const treasure_hunt_interfaces::msg::MarkerDetection * pick_new_marker(
   return best;
 }
 
-const treasure_hunt_interfaces::msg::MarkerDetection * find_marker(
-  const treasure_hunt_interfaces::msg::MarkerDetectionArray & detections, int32_t id)
+const aruco_hunt_interfaces::msg::MarkerDetection * find_marker(
+  const aruco_hunt_interfaces::msg::MarkerDetectionArray & detections, int32_t id)
 {
   for (const auto & marker : detections.markers) {
     if (marker.id == id) {
@@ -329,6 +329,6 @@ void MotionControllerComponent::stop_and_release()
   busy_ = false;
 }
 
-}  // namespace treasure_hunt
+}  // namespace aruco_hunt
 
-RCLCPP_COMPONENTS_REGISTER_NODE(treasure_hunt::MotionControllerComponent)
+RCLCPP_COMPONENTS_REGISTER_NODE(aruco_hunt::MotionControllerComponent)

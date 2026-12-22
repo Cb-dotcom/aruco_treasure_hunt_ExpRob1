@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>treasure_hunt</name>
+  <name>aruco_hunt</name>
   <version>0.1.0</version>
   <description>ArUco detector, motion controller and hunt manager components.</description>
   <maintainer email="charbel.elbeaini@lau.edu">Charbel El Beaini</maintainer>
@@ -19,7 +19,7 @@
   <depend>rclcpp_components</depend>
   <depend>sensor_msgs</depend>
   <depend>std_msgs</depend>
-  <depend>treasure_hunt_interfaces</depend>
+  <depend>aruco_hunt_interfaces</depend>
 
   <exec_depend>compressed_image_transport</exec_depend>
 

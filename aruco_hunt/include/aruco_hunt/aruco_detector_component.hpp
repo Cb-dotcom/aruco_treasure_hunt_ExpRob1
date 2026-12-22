@@ -1,5 +1,5 @@
-#ifndef TREASURE_HUNT__ARUCO_DETECTOR_COMPONENT_HPP_
-#define TREASURE_HUNT__ARUCO_DETECTOR_COMPONENT_HPP_
+#ifndef ARUCO_HUNT__ARUCO_DETECTOR_COMPONENT_HPP_
+#define ARUCO_HUNT__ARUCO_DETECTOR_COMPONENT_HPP_
 
 #include <memory>
 #include <mutex>
@@ -9,10 +9,10 @@
 #include "image_transport/image_transport.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/image.hpp"
-#include "treasure_hunt_interfaces/msg/marker_detection_array.hpp"
-#include "treasure_hunt_interfaces/srv/capture_marker.hpp"
+#include "aruco_hunt_interfaces/msg/marker_detection_array.hpp"
+#include "aruco_hunt_interfaces/srv/capture_marker.hpp"
 
-namespace treasure_hunt
+namespace aruco_hunt
 {
 
 /// Perception: publishes id, centre and apparent side (px) of every ArUco marker in each frame,
@@ -20,9 +20,9 @@ namespace treasure_hunt
 class ArucoDetectorComponent : public rclcpp::Node
 {
 public:
-  using MarkerDetection = treasure_hunt_interfaces::msg::MarkerDetection;
-  using MarkerDetectionArray = treasure_hunt_interfaces::msg::MarkerDetectionArray;
-  using CaptureMarker = treasure_hunt_interfaces::srv::CaptureMarker;
+  using MarkerDetection = aruco_hunt_interfaces::msg::MarkerDetection;
+  using MarkerDetectionArray = aruco_hunt_interfaces::msg::MarkerDetectionArray;
+  using CaptureMarker = aruco_hunt_interfaces::srv::CaptureMarker;
 
   explicit ArucoDetectorComponent(const rclcpp::NodeOptions & options);
 
@@ -45,6 +45,6 @@ private:
   MarkerDetectionArray last_detections_;
 };
 
-}  // namespace treasure_hunt
+}  // namespace aruco_hunt
 
-#endif  // TREASURE_HUNT__ARUCO_DETECTOR_COMPONENT_HPP_
+#endif  // ARUCO_HUNT__ARUCO_DETECTOR_COMPONENT_HPP_

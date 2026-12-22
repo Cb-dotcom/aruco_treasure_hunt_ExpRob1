@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>treasure_hunt_bringup</name>
+  <name>aruco_hunt_bringup</name>
   <version>0.1.0</version>
   <description>Launch files and parameters for the treasure hunt in Gazebo and on the ROSbot.</description>
   <maintainer email="charbel.elbeaini@lau.edu">Charbel El Beaini</maintainer>
@@ -17,7 +17,7 @@
   <exec_depend>ros_gz_image</exec_depend>
   <exec_depend>ros_gz_sim</exec_depend>
   <exec_depend>rviz2</exec_depend>
-  <exec_depend>treasure_hunt</exec_depend>
+  <exec_depend>aruco_hunt</exec_depend>
   <exec_depend>xacro</exec_depend>
 
   <export>

@@ -1,4 +1,4 @@
-#include "treasure_hunt/hunt_manager_component.hpp"
+#include "aruco_hunt/hunt_manager_component.hpp"
 
 #include <chrono>
 #include <cmath>
@@ -8,7 +8,7 @@
 
 #include "rclcpp_components/register_node_macro.hpp"
 
-namespace treasure_hunt
+namespace aruco_hunt
 {
 namespace
 {
@@ -243,6 +243,6 @@ void HuntManagerComponent::set_state(State state, const std::string & reason)
     state_name.c_str(), reason.c_str());
 }
 
-}  // namespace treasure_hunt
+}  // namespace aruco_hunt
 
-RCLCPP_COMPONENTS_REGISTER_NODE(treasure_hunt::HuntManagerComponent)
+RCLCPP_COMPONENTS_REGISTER_NODE(aruco_hunt::HuntManagerComponent)

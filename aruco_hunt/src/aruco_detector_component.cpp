@@ -1,4 +1,4 @@
-#include "treasure_hunt/aruco_detector_component.hpp"
+#include "aruco_hunt/aruco_detector_component.hpp"
 
 #include <algorithm>
 #include <map>
@@ -18,7 +18,7 @@
 
 #include "rclcpp_components/register_node_macro.hpp"
 
-namespace treasure_hunt
+namespace aruco_hunt
 {
 namespace
 {
@@ -61,7 +61,7 @@ double mean_side(const std::vector<cv::Point2f> & corners)
   return sum / 4.0;
 }
 
-void draw_marker(cv::Mat & image, const treasure_hunt_interfaces::msg::MarkerDetection & marker)
+void draw_marker(cv::Mat & image, const aruco_hunt_interfaces::msg::MarkerDetection & marker)
 {
   const cv::Point center(static_cast<int>(marker.center_u), static_cast<int>(marker.center_v));
   const int radius = static_cast<int>(0.8 * marker.side_px);
@@ -186,6 +186,6 @@ void ArucoDetectorComponent::capture_callback(
   RCLCPP_INFO(get_logger(), "Marker %d image published", request->marker_id);
 }
 
-}  // namespace treasure_hunt
+}  // namespace aruco_hunt
 
-RCLCPP_COMPONENTS_REGISTER_NODE(treasure_hunt::ArucoDetectorComponent)
+RCLCPP_COMPONENTS_REGISTER_NODE(aruco_hunt::ArucoDetectorComponent)

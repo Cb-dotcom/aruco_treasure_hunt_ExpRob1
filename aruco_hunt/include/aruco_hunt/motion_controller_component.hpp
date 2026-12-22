@@ -1,5 +1,5 @@
-#ifndef TREASURE_HUNT__MOTION_CONTROLLER_COMPONENT_HPP_
-#define TREASURE_HUNT__MOTION_CONTROLLER_COMPONENT_HPP_
+#ifndef ARUCO_HUNT__MOTION_CONTROLLER_COMPONENT_HPP_
+#define ARUCO_HUNT__MOTION_CONTROLLER_COMPONENT_HPP_
 
 #include <atomic>
 #include <chrono>
@@ -13,11 +13,11 @@
 #include "rclcpp/rclcpp.hpp"
 #include "rclcpp_action/rclcpp_action.hpp"
 #include "sensor_msgs/msg/camera_info.hpp"
-#include "treasure_hunt_interfaces/action/reach_marker.hpp"
-#include "treasure_hunt_interfaces/action/rotate_by.hpp"
-#include "treasure_hunt_interfaces/msg/marker_detection_array.hpp"
+#include "aruco_hunt_interfaces/action/reach_marker.hpp"
+#include "aruco_hunt_interfaces/action/rotate_by.hpp"
+#include "aruco_hunt_interfaces/msg/marker_detection_array.hpp"
 
-namespace treasure_hunt
+namespace aruco_hunt
 {
 
 /// Motion: the only node that commands the robot. Offers two behaviours as actions,
@@ -25,11 +25,11 @@ namespace treasure_hunt
 class MotionControllerComponent : public rclcpp::Node
 {
 public:
-  using ReachMarker = treasure_hunt_interfaces::action::ReachMarker;
-  using RotateBy = treasure_hunt_interfaces::action::RotateBy;
+  using ReachMarker = aruco_hunt_interfaces::action::ReachMarker;
+  using RotateBy = aruco_hunt_interfaces::action::RotateBy;
   using ReachGoalHandle = rclcpp_action::ServerGoalHandle<ReachMarker>;
   using RotateGoalHandle = rclcpp_action::ServerGoalHandle<RotateBy>;
-  using MarkerDetectionArray = treasure_hunt_interfaces::msg::MarkerDetectionArray;
+  using MarkerDetectionArray = aruco_hunt_interfaces::msg::MarkerDetectionArray;
 
   explicit MotionControllerComponent(const rclcpp::NodeOptions & options);
 
@@ -80,6 +80,6 @@ private:
   double min_angular_;
 };
 
-}  // namespace treasure_hunt
+}  // namespace aruco_hunt
 
-#endif  // TREASURE_HUNT__MOTION_CONTROLLER_COMPONENT_HPP_
+#endif  // ARUCO_HUNT__MOTION_CONTROLLER_COMPONENT_HPP_
