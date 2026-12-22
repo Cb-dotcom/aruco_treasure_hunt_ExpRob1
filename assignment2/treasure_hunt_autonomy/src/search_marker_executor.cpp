@@ -1,222 +1,80 @@
-#include <atomic>
-#include <chrono>
-#include <map>
-#include <memory>
+#include "treasure_hunt_autonomy/search_marker_executor.hpp"
+
+#include <algorithm>
 #include <string>
-#include <vector>
 
-#include "rclcpp/rclcpp.hpp"
-#include "std_msgs/msg/int32.hpp"
-#include "lifecycle_msgs/msg/transition.hpp"
-#include "geometry_msgs/msg/twist.hpp"
-#include "sensor_msgs/msg/image.hpp"
-#if __has_include(<cv_bridge/cv_bridge.hpp>)
-#include "cv_bridge/cv_bridge.hpp"  // Jazzy
-#else
-#include "cv_bridge/cv_bridge.h"  // Humble
-#endif
-#include "opencv2/aruco.hpp"
-#include "opencv2/imgproc.hpp"
-#include "plansys2_executor/ActionExecutorClient.hpp"
+#include "lifecycle_msgs/msg/state.hpp"
+#include "treasure_hunt_autonomy/locations.hpp"
 
-using namespace std::chrono_literals;
-
-class SearchMarkerExecutor : public plansys2::ActionExecutorClient
+namespace treasure_hunt_autonomy
 {
-public:
-  SearchMarkerExecutor()
-  : plansys2::ActionExecutorClient("search_marker_executor")
-  {
-    marker_ids_ = {
-      {"a", 1},
-      {"b", 2},
-      {"c", 3},
-      {"d", 4}
-    };
 
-    dictionary_ = cv::aruco::getPredefinedDictionary(
-      cv::aruco::DICT_ARUCO_ORIGINAL);
-
-    detector_parameters_ =
-      cv::aruco::DetectorParameters::create();
-
-    detected_marker_pub_ = create_publisher<std_msgs::msg::Int32>(
-      "/treasure_hunt/detected_marker_id",
-      rclcpp::QoS(1).reliable().transient_local());
-
-    velocity_pub_ =
-      create_publisher<geometry_msgs::msg::Twist>(
-        "/cmd_vel", 10);
-
-    image_sub_ = create_subscription<sensor_msgs::msg::Image>(
-      "/camera/image",
-      rclcpp::SensorDataQoS(),
-      std::bind(
-        &SearchMarkerExecutor::image_callback,
-        this,
-        std::placeholders::_1));
-
-    RCLCPP_INFO(
-      get_logger(),
-      "Marker search executor ready");
-  }
-
-private:
-  void image_callback(
-    const sensor_msgs::msg::Image::SharedPtr msg)
-  {
-    int expected = expected_id_.load();
-
-    if (expected < 0 || found_.load()) {
-      return;
-    }
-
-    try {
-      auto cv_image = cv_bridge::toCvCopy(msg, "bgr8");
-
-      cv::Mat gray;
-      cv::cvtColor(
-        cv_image->image, gray, cv::COLOR_BGR2GRAY);
-
-      std::vector<int> ids;
-      std::vector<std::vector<cv::Point2f>> corners;
-
-      cv::aruco::detectMarkers(
-        gray, dictionary_, corners, ids,
-        detector_parameters_);
-
-      for (int id : ids) {
-        if (id == expected) {
-          {
-            std_msgs::msg::Int32 marker_message;
-            marker_message.data = id;
-            detected_marker_pub_->publish(marker_message);
-          }
-          found_.store(true);
-          stop_robot();
-
-          RCLCPP_INFO(
-            get_logger(),
-            "Detected expected ArUco marker %d", id);
-          break;
-        }
-      }
-    } catch (const std::exception & e) {
-      RCLCPP_WARN_THROTTLE(
-        get_logger(), *get_clock(), 5000,
-        "Camera processing failed: %s", e.what());
-    }
-  }
-
-  void do_work() override
-  {
-    if (!searching_) {
-      const auto & args = get_arguments();
-
-      // PDDL: search_marker ?r ?l
-      if (args.size() != 2) {
-        stop_robot();
-        finish(false, 0.0, "Invalid action arguments");
-        return;
-      }
-
-      auto location = marker_ids_.find(args[1]);
-
-      if (location == marker_ids_.end()) {
-        stop_robot();
-        finish(false, 0.0, "Unknown marker location");
-        return;
-      }
-
-      {
-        std_msgs::msg::Int32 marker_message;
-        marker_message.data = -1;
-        detected_marker_pub_->publish(marker_message);
-      }
-      expected_id_.store(location->second);
-      found_.store(false);
-      start_time_ = std::chrono::steady_clock::now();
-      searching_ = true;
-
-      RCLCPP_INFO(
-        get_logger(),
-        "Searching at %s for marker ID %d",
-        args[1].c_str(), location->second);
-    }
-
-    if (found_.load()) {
-      stop_robot();
-      expected_id_.store(-1);
-      searching_ = false;
-      finish(true, 1.0, "Expected ArUco marker detected");
-      return;
-    }
-
-    double elapsed =
-      std::chrono::duration<double>(
-        std::chrono::steady_clock::now() -
-        start_time_).count();
-
-    if (elapsed > 35.0) {
-      stop_robot();
-      expected_id_.store(-1);
-      searching_ = false;
-
-      finish(false, 0.0, "Marker search timed out");
-      return;
-    }
-
-    geometry_msgs::msg::Twist command;
-    command.angular.z = 0.3;
-    velocity_pub_->publish(command);
-
-    send_feedback(
-      static_cast<float>(
-        std::min(elapsed / 35.0, 0.95)),
-      "Rotating and searching for marker");
-  }
-
-  void stop_robot()
-  {
-    geometry_msgs::msg::Twist stop;
-    velocity_pub_->publish(stop);
-  }
-
-  rclcpp::Publisher<std_msgs::msg::Int32>::SharedPtr detected_marker_pub_;
-  std::map<std::string, int> marker_ids_;
-
-  cv::Ptr<cv::aruco::Dictionary> dictionary_;
-  cv::Ptr<cv::aruco::DetectorParameters>
-    detector_parameters_;
-
-  rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr
-    image_sub_;
-
-  rclcpp::Publisher<geometry_msgs::msg::Twist>::SharedPtr
-    velocity_pub_;
-
-  std::atomic<int> expected_id_{-1};
-  std::atomic<bool> found_{false};
-
-  bool searching_ = false;
-
-  std::chrono::steady_clock::time_point start_time_;
-};
-
-int main(int argc, char ** argv)
+SearchMarkerExecutor::SearchMarkerExecutor()
+: plansys2::ActionExecutorClient("search_marker")
 {
-  rclcpp::init(argc, argv);
+  const auto locations = load_locations(declare_parameter<std::string>("locations_file", ""));
+  for (const auto & [name, waypoint] : locations) {
+    marker_ids_[name] = declare_parameter<std::int64_t>("marker_ids." + name, -1);  // -1: none
+  }
+  angular_velocity_ = declare_parameter<double>("angular_velocity", 0.4);
+  timeout_ = declare_parameter<double>("timeout_sec", 40.0);
 
-  auto node = std::make_shared<SearchMarkerExecutor>();
-
-  node->set_parameter(
-    rclcpp::Parameter("action_name", "search_marker"));
-
-  node->trigger_transition(
-    lifecycle_msgs::msg::Transition::TRANSITION_CONFIGURE);
-
-  rclcpp::spin(node->get_node_base_interface());
-
-  rclcpp::shutdown();
-  return 0;
+  // rclcpp::create_publisher: plain publishers, not tied to the lifecycle state of the action.
+  cmd_vel_pub_ = rclcpp::create_publisher<geometry_msgs::msg::Twist>(
+    *this, declare_parameter<std::string>("cmd_vel_topic", "/cmd_vel"), 10);
+  detected_marker_pub_ = rclcpp::create_publisher<std_msgs::msg::Int32>(
+    *this, declare_parameter<std::string>("detected_marker_topic", "/detected_marker"),
+    rclcpp::QoS(1).transient_local());
+  detections_sub_ = create_subscription<MarkerDetectionArray>(
+    declare_parameter<std::string>("detections_topic", "/aruco/detections"), 10,
+    [this](const MarkerDetectionArray::SharedPtr msg) {on_detections(*msg);});
 }
+
+plansys2::CallbackReturnT SearchMarkerExecutor::on_deactivate(
+  const rclcpp_lifecycle::State & state)
+{
+  rotate(0.0);  // found, timed out or cancelled: always stop
+  return ActionExecutorClient::on_deactivate(state);
+}
+
+void SearchMarkerExecutor::do_work()
+{
+  const double elapsed = (now() - get_start_time()).seconds();
+  if (elapsed > timeout_) {
+    RCLCPP_ERROR(get_logger(), "No marker found at %s", get_arguments().at(1).c_str());
+    finish(false, 0.0, "marker not found");
+    return;
+  }
+  rotate(angular_velocity_);
+  send_feedback(static_cast<float>(elapsed / timeout_), "searching");
+}
+
+void SearchMarkerExecutor::on_detections(const MarkerDetectionArray & detections)
+{
+  if (get_current_state().id() != lifecycle_msgs::msg::State::PRIMARY_STATE_ACTIVE) {
+    return;
+  }
+  const std::string & location = get_arguments().at(1);
+  const auto expected = marker_ids_.find(location);
+  const bool found = expected != marker_ids_.end() && std::any_of(
+    detections.markers.begin(), detections.markers.end(),
+    [&](const auto & marker) {return marker.id == expected->second;});
+  if (!found) {
+    return;
+  }
+
+  std_msgs::msg::Int32 detected;
+  detected.data = static_cast<std::int32_t>(expected->second);
+  detected_marker_pub_->publish(detected);
+  RCLCPP_INFO(get_logger(), "Marker %d found at %s", detected.data, location.c_str());
+  finish(true, 1.0, "marker found");
+}
+
+void SearchMarkerExecutor::rotate(double angular_velocity)
+{
+  geometry_msgs::msg::Twist cmd;
+  cmd.angular.z = angular_velocity;
+  cmd_vel_pub_->publish(cmd);
+}
+
+}  // namespace treasure_hunt_autonomy

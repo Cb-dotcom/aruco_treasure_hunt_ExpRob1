@@ -7,6 +7,7 @@
 #include "plansys2_executor/ActionExecutorClient.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "treasure_hunt_autonomy/move_to_executor.hpp"
+#include "treasure_hunt_autonomy/search_marker_executor.hpp"
 
 int main(int argc, char ** argv)
 {
@@ -15,6 +16,7 @@ int main(int argc, char ** argv)
 
   const std::vector<plansys2::ActionExecutorClient::Ptr> actions = {
     std::make_shared<MoveToExecutor>(),
+    std::make_shared<SearchMarkerExecutor>(),
   };
 
   rclcpp::executors::MultiThreadedExecutor executor;

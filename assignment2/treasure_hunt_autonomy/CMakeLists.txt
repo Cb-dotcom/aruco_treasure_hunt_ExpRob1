@@ -21,9 +21,6 @@ find_package(rclcpp_action REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(treasure_hunt_interfaces REQUIRED)
 find_package(yaml-cpp REQUIRED)
-find_package(cv_bridge REQUIRED)
-find_package(OpenCV REQUIRED COMPONENTS core imgproc aruco)
-find_package(sensor_msgs REQUIRED)
 
 include_directories(include)
 
@@ -31,6 +28,7 @@ add_executable(action_executors
   src/action_executors.cpp
   src/locations.cpp
   src/move_to_executor.cpp
+  src/search_marker_executor.cpp
 )
 ament_target_dependencies(action_executors
   aruco_hunt_interfaces geometry_msgs lifecycle_msgs nav2_msgs plansys2_executor
@@ -44,17 +42,13 @@ ament_target_dependencies(mission_controller
   rclcpp
 )
 
-add_executable(search_marker_executor src/search_marker_executor.cpp)
-ament_target_dependencies(search_marker_executor cv_bridge geometry_msgs lifecycle_msgs plansys2_executor rclcpp sensor_msgs std_msgs)
-target_link_libraries(search_marker_executor ${OpenCV_LIBS})
-
 add_executable(read_clue_executor src/read_clue_executor.cpp)
 ament_target_dependencies(read_clue_executor lifecycle_msgs plansys2_executor plansys2_problem_expert rclcpp std_msgs treasure_hunt_interfaces)
 
 add_executable(key_treasure_executor src/key_treasure_executor.cpp)
 ament_target_dependencies(key_treasure_executor lifecycle_msgs plansys2_executor rclcpp treasure_hunt_interfaces)
 
-install(TARGETS action_executors mission_controller search_marker_executor read_clue_executor key_treasure_executor DESTINATION lib/${PROJECT_NAME})
+install(TARGETS action_executors mission_controller read_clue_executor key_treasure_executor DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY launch config DESTINATION share/${PROJECT_NAME})
 install(PROGRAMS scripts/run_mission_when_ready.py DESTINATION lib/${PROJECT_NAME})
 

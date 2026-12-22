@@ -11,9 +11,7 @@
   <buildtool_depend>ament_cmake</buildtool_depend>
 
   <depend>aruco_hunt_interfaces</depend>
-  <depend>cv_bridge</depend>
   <depend>geometry_msgs</depend>
-  <depend>libopencv-dev</depend>
   <depend>lifecycle_msgs</depend>
   <depend>nav2_msgs</depend>
   <depend>plansys2_domain_expert</depend>
@@ -23,7 +21,6 @@
   <depend>plansys2_problem_expert</depend>
   <depend>rclcpp</depend>
   <depend>rclcpp_action</depend>
-  <depend>sensor_msgs</depend>
   <depend>std_msgs</depend>
   <depend>treasure_hunt_interfaces</depend>
   <depend>yaml-cpp</depend>
