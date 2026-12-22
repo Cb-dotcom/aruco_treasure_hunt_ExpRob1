@@ -28,6 +28,7 @@ add_executable(action_executors
   src/action_executors.cpp
   src/locations.cpp
   src/move_to_executor.cpp
+  src/oracle_executors.cpp
   src/search_marker_executor.cpp
 )
 ament_target_dependencies(action_executors
@@ -42,13 +43,7 @@ ament_target_dependencies(mission_controller
   rclcpp
 )
 
-add_executable(read_clue_executor src/read_clue_executor.cpp)
-ament_target_dependencies(read_clue_executor lifecycle_msgs plansys2_executor plansys2_problem_expert rclcpp std_msgs treasure_hunt_interfaces)
-
-add_executable(key_treasure_executor src/key_treasure_executor.cpp)
-ament_target_dependencies(key_treasure_executor lifecycle_msgs plansys2_executor rclcpp treasure_hunt_interfaces)
-
-install(TARGETS action_executors mission_controller read_clue_executor key_treasure_executor DESTINATION lib/${PROJECT_NAME})
+install(TARGETS action_executors mission_controller DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY launch config DESTINATION share/${PROJECT_NAME})
 install(PROGRAMS scripts/run_mission_when_ready.py DESTINATION lib/${PROJECT_NAME})
 
