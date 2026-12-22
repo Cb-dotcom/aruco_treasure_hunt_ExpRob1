@@ -9,6 +9,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       sudo \
       ros-jazzy-ros-gz \
       ros-jazzy-robot-localization \
+      ros-jazzy-navigation2 \
+      ros-jazzy-plansys2-bringup \
+      ros-jazzy-plansys2-terminal \
       ros-jazzy-robot-state-publisher \
       ros-jazzy-xacro \
       ros-jazzy-cv-bridge \

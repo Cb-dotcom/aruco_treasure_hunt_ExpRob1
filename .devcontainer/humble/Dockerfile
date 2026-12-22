@@ -17,6 +17,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl gnupg lsb-
       gz-harmonic \
       ros-humble-ros-gzharmonic \
       ros-humble-robot-localization \
+      ros-humble-navigation2 \
+      ros-humble-plansys2-bringup \
+      ros-humble-plansys2-terminal \
       ros-humble-robot-state-publisher \
       ros-humble-xacro \
       ros-humble-cv-bridge \
