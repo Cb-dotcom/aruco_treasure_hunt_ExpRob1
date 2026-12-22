@@ -15,7 +15,7 @@ on the ROSbot; only the parameter file changes.
 
 ```bash
 # Humble (Gazebo Harmonic from packages.osrfoundation.org)
-sudo apt install ros-humble-ros-gzharmonic ros-humble-robot-localization ros-humble-xacro \
+sudo apt install gz-harmonic ros-humble-ros-gzharmonic ros-humble-robot-localization ros-humble-xacro \
   ros-humble-cv-bridge ros-humble-image-transport-plugins ros-humble-rqt-image-view libopencv-dev
 # Jazzy
 sudo apt install ros-jazzy-ros-gz ros-jazzy-robot-localization ros-jazzy-xacro \
@@ -192,17 +192,3 @@ Full hunt, markers 1 → 4, in simulation and on the real ROSbot. Click a previe
     <td align="center">Overhead view of the lab run. 78 s, preview at 4×</td>
   </tr>
 </table>
-
-## Contributors
-
-| Name              | GitHub                                       |
-|-------------------|----------------------------------------------|
-| Charbel El Beaini | [@Cb-dotcom](https://github.com/Cb-dotcom)   |
-| Endri Gjinaj      | [@egjinaj](https://github.com/egjinaj)       |
-| Joel Topuli       | [@IloPinci](https://github.com/IloPinci)     |
-| Reynald Awad      | [@reyaouad](https://github.com/reyaouad)     |
-
-
-<a href="https://github.com/Cb-dotcom/aruco_treasure_hunt_ExpRob1/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=Cb-dotcom/aruco_treasure_hunt_ExpRob1&branch=main&v=3" alt="Contributors" />
-</a>
